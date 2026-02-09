@@ -28,6 +28,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [isAuthenticate, setIsAuthenticate] = useState(false);
 
     const checkAuthUser = async () => {
+        setLoding(true);
         try {
             const currentUser = await getCurrentUser();
             if (!currentUser) return false;
@@ -59,12 +60,12 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         checkUser();
     }, []);
 
-    const value = {
+    const value:any = {
         user,
         setUser,
         isLoading,
         isAuthenticate,
-        setIsAuthenticate,
+        setIsAuthenticate, 
         checkAuthUser
     }
     return (

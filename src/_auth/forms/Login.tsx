@@ -28,7 +28,7 @@ function Login() {
     },
   })
 
-
+  
   // 2. Define a submit handler.
   async function onSubmit(values: z.infer<typeof singInValidation>) {
     try {
@@ -54,6 +54,7 @@ function Login() {
 
     } catch (err) {
       console.log(err);
+      toast("sign up failed plz try again");
     }
   }
   return (

@@ -5,7 +5,7 @@ import PostStats from "./PostStats";
 
 // import React from 'react'
 type GridPostListProps={
-    posts?:Models.DefaultDocument[];
+    posts?:Models.DefaultDocument[]| any;
     showUser?:boolean;
     showStats?:boolean;
 }

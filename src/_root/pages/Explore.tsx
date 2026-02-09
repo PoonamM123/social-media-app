@@ -7,7 +7,7 @@ import { useState } from 'react'
 
 
 function Explore() {
-  const {data:posts,fetchNextPage,hasNextPage}=useGetPost();
+  const {data:posts}=useGetPost();
   
   const [searchValue, setSearchValue]=useState('');
   const debounceSearch =useDebounce(searchValue,500);

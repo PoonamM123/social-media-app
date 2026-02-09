@@ -5,12 +5,13 @@ import { useUserContext } from "@/context/AuthContext";
 import { sidebarLinks } from "@/constants";
 import { INavLink } from "@/types";
 import { Button } from "../ui/button";
+import { Loader } from "lucide-react";
 
 
 
 // 
 function LeftSideBar() {
-  const { mutate: singOutAccount, isSuccess } = usesignOutAccount();
+  const { mutate: singOutAccount, isSuccess, isPending:pending } = usesignOutAccount();
   const { pathname } = useLocation();
   const { user } = useUserContext();
   const navigate = useNavigate();
@@ -65,7 +66,9 @@ function LeftSideBar() {
         variant={"ghost"}
         className="shad-button_ghost"
         onClick={()=>singOutAccount()}>
-          <img src="/assets/icons/logout.svg" alt="logout" />
+          {
+           pending?<Loader/>:<img src="/assets/icons/logout.svg" alt="logout" />
+          }
           <p className="small-medium lg:base-medium">
             Logout
           </p>
