@@ -6,6 +6,7 @@ import { Home,Explore,Saved,AllUser,CreatePost,PostDetail,Profile,UpdateProfile}
 import RootLayout from './_root/RootLayout';
 import { Toaster } from './components/ui/sonner';
 import EditPost from './_root/pages/EditPost';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 
 const App=()=>{
@@ -31,6 +32,7 @@ const App=()=>{
                 </Route>
             </Routes>
             <Toaster position='top-center'/>
+            <SpeedInsights />
         </main>
 
     </>
