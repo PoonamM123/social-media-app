@@ -1,59 +1,65 @@
 import { getCurrentUser } from "@/lib/appwrite/api";
 import { IUser } from "@/types";
-import { createContext,useContext,useEffect,useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export const INITIAL_USER={
-    id:'',
-    name:'',
-    username:'',
-    email:'',
-    imageUrl:'',
-    bio:''
+export const INITIAL_USER = {
+    id: '',
+    name: '',
+    username: '',
+    email: '',
+    imageUrl: '',
+    bio: ''
 }
-export const INITIAL_STATE={
-    user:INITIAL_USER,
-    isLoading:false,
-    isAuthenticate:false,
-    setUser:()=>{},
-    setIsAuthenticate:()=>{},
-    checkAuthUser:async()=>false as boolean,
+export const INITIAL_STATE = {
+    user: INITIAL_USER,
+    isLoading: false,
+    isAuthenticate: false,
+    setUser: () => { },
+    setIsAuthenticate: () => { },
+    checkAuthUser: async () => false as boolean,
 }
-const AuthContext=createContext(INITIAL_STATE);
+const AuthContext = createContext(INITIAL_STATE);
 
-const AuthProvider=({children}:{children:React.ReactNode})=>{
-    const navigate=useNavigate();
-    const [user,setUser]=useState<IUser>(INITIAL_USER);
-    const[isLoading,setLoding]=useState(false);
-    const [isAuthenticate,setIsAuthenticate]=useState(false);
+const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+    const navigate = useNavigate();
+    const [user, setUser] = useState<IUser>(INITIAL_USER);
+    const [isLoading, setLoding] = useState(false);
+    const [isAuthenticate, setIsAuthenticate] = useState(false);
 
-    const checkAuthUser=async()=>{
-        try{
-            const currentUser=await getCurrentUser();
-            if(!currentUser) return false;
-            if(currentUser){
+    const checkAuthUser = async () => {
+        try {
+            const currentUser = await getCurrentUser();
+            if (!currentUser) return false;
+        
                 setUser({
-                    id:currentUser.$id,
-                    name:currentUser.name,
-                    username:currentUser.username,
-                    email:currentUser.email,
-                    imageUrl:currentUser.imageUrl,
-                    bio:currentUser.bio,
+                    id: currentUser.$id,
+                    name: currentUser.name,
+                    username: currentUser.username,
+                    email: currentUser.email,
+                    imageUrl: currentUser.imageUrl,
+                    bio: currentUser.bio,
                 })
                 setIsAuthenticate(true);
                 return true;
-            }
-       }catch(err){
-            throw Error
-        }finally{
+        } catch (err) {
+            // throw Error
+            setIsAuthenticate(false);
+            return false;
+        } finally {
             setLoding(false);
         }
     }
-    useEffect(()=>{
-        if(localStorage.getItem('cookieFallback') === '[]') navigate('/login');
-        checkAuthUser();
-    },[])
-    const value={
+    useEffect(() => {
+        const checkUser = async () => {
+            const isAuth = await checkAuthUser();
+            if (!isAuth) navigate('/login');
+        };
+
+        checkUser();
+    }, []);
+
+    const value = {
         user,
         setUser,
         isLoading,
@@ -69,4 +75,4 @@ const AuthProvider=({children}:{children:React.ReactNode})=>{
 }
 export default AuthProvider;
 
-export const useUserContext =()=>useContext(AuthContext);
+export const useUserContext = () => useContext(AuthContext);

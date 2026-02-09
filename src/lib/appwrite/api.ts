@@ -2,7 +2,6 @@ import { INewPost, INewUser, IUpdatePost } from "@/types";
 import { ID, Permission, Role } from "appwrite";
 import { account, appwriteConfig, avatars, databases, storage } from "./config";
 import { Query } from "appwrite";
-import { ca } from "zod/v4/locales";
 
 
 export async function createUserAccount(user: INewUser) {
@@ -312,12 +311,12 @@ export async function updatePost(post: IUpdatePost) {
             }
         )
         if (!UpdatePost) {
-            console.log("there is eroro")
+            console.log("there is error")
             await deleteFile(post.imageId);
-        } else {
+        }else {
             return UpdatePost;
         }
-    } catch (err) {
+    }catch (err) {
         console.log(err)
     }
 }
